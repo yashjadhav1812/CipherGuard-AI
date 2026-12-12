@@ -1,0 +1,103 @@
+{
+  "dataset_note": "Offline evaluation performed on a 1,200-sample synthetic EMBER-aligned static feature benchmark (80/20 stratified train/test split, zero leakage). Live endpoint telemetry is scored separately.",
+  "train_samples": 960,
+  "test_samples": 240,
+  "active_model": "Random Forest (CipherGuard-Static-RF v2.1)",
+  "best_performing": "Random Forest",
+  "models": [
+    {
+      "algorithm": "Random Forest",
+      "accuracy": 0.9958,
+      "precision": 0.9917,
+      "recall": 1.0,
+      "f1_score": 0.9959,
+      "roc_auc": 0.9999,
+      "fpr": 0.0083,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          119,
+          1
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    {
+      "algorithm": "Gradient Boosting",
+      "accuracy": 0.9958,
+      "precision": 0.9917,
+      "recall": 1.0,
+      "f1_score": 0.9959,
+      "roc_auc": 0.9999,
+      "fpr": 0.0083,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          119,
+          1
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    {
+      "algorithm": "Logistic Regression (Baseline)",
+      "accuracy": 0.9958,
+      "precision": 0.9917,
+      "recall": 1.0,
+      "f1_score": 0.9959,
+      "roc_auc": 0.9999,
+      "fpr": 0.0083,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          119,
+          1
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    }
+  ],
+  "global_feature_importance": [
+    {
+      "feature": "Shannon Entropy",
+      "importance": 0.2905
+    },
+    {
+      "feature": "Max Section Entropy",
+      "importance": 0.27
+    },
+    {
+      "feature": "Printable ASCII Ratio",
+      "importance": 0.1723
+    },
+    {
+      "feature": "Ransomware String Indicators",
+      "importance": 0.1666
+    },
+    {
+      "feature": "Suspicious Ransom Extension",
+      "importance": 0.0453
+    },
+    {
+      "feature": "Masquerading Double Extension",
+      "importance": 0.0207
+    },
+    {
+      "feature": "PE Header Present",
+      "importance": 0.0206
+    },
+    {
+      "feature": "Log File Size",
+      "importance": 0.014
+    }
+  ]
+}
