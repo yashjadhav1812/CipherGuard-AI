@@ -1,0 +1,12 @@
+services:
+  cipherguard:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - CIPHERGUARD_SECRET_KEY=${CIPHERGUARD_SECRET_KEY:-change-me-in-production}
+      - DATABASE_URL=sqlite:///./data/cipherguard.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
