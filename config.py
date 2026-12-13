@@ -15,7 +15,12 @@ if _env_path.is_file():
         _v = _v.strip().strip('"').strip("'")
         if _k:
             os.environ[_k] = _v
-DATA_DIR = BASE_DIR / "data"
+# Vercel serverless functions mount the application bundle read-only. Use /tmp there;
+# it is writable for the lifetime of an instance, but is not persistent storage.
+if os.getenv("VERCEL") == "1":
+    DATA_DIR = Path(os.getenv("CIPHERGUARD_DATA_DIR", "/tmp/cipherguard-data"))
+else:
+    DATA_DIR = Path(os.getenv("CIPHERGUARD_DATA_DIR", str(BASE_DIR / "data")))
 UPLOAD_DIR = DATA_DIR / "uploads"
 QUARANTINE_DIR = DATA_DIR / "quarantine"
 SIMULATION_DIR = DATA_DIR / "simulation_sandbox"
